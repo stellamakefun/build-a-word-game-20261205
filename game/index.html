@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LetterLink — the last-letter word chain</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="page">
+
+  <!-- How-to-play screen -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A word game in 120 seconds</p>
+    <h1>Letter<span class="accent">Link</span></h1>
+    <p class="tagline">Chain words together — every word must start with the last letter of the one before it.</p>
+    <div class="rules">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Link the chain.</strong> Type a word that starts with the last letter of the previous word, then press Enter. <em>APPLE → ELEPHANT → TIGER…</em></li>
+        <li><strong>Chase the theme.</strong> Each round has a theme — theme words score <strong>double</strong>. Any word in the word list still counts.</li>
+        <li><strong>Beat the clock.</strong> You have 120 seconds. Every valid word adds 4 seconds. Streaks build a bonus, and every 5 words is a new level.</li>
+        <li><strong>Stuck?</strong> The Hint button reveals a word you can play — 3 hints per round.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> type a word, Enter to play it · Hint button for a suggestion · mouse to pick a theme and start.</p>
+    </div>
+    <div class="theme-row">
+      <span class="theme-label">Round theme:</span>
+      <span id="theme-picker" class="theme-picker"></span>
+    </div>
+    <button id="start-btn" class="big-btn" type="button">Start a round</button>
+    <p class="fine">A small, complete word game — no install, no network, just words.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">Streak</span><span id="hud-streak" class="hud-value">🔥 0</span></div>
+      <div class="hud-item"><span class="hud-label">Level</span><span id="hud-level" class="hud-value">Level 1</span></div>
+      <div class="hud-item"><span class="hud-label">Hints</span><span id="hud-hints" class="hud-value">Hints: 3</span></div>
+      <div class="hud-item theme-chip"><span id="hud-theme" class="hud-value">Animals words ×2</span></div>
+      <div class="hud-item timer"><span class="hud-label">Time</span><span id="timer-text" class="hud-value">2:00</span></div>
+    </header>
+    <div class="timer-track"><div id="timer-bar" class="timer-bar"></div></div>
+
+    <div id="chain" class="chain" aria-live="polite"></div>
+
+    <div class="prompt">
+      <span class="prompt-label">Next word starts with</span>
+      <span id="need-letter" class="need-letter">E</span>
+    </div>
+
+    <div class="input-row">
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" aria-label="Your word">
+      <button id="submit-btn" class="btn primary" type="button">Play word ⏎</button>
+      <button id="hint-btn" class="btn" type="button">Hint 💡</button>
+    </div>
+    <p id="feedback" class="feedback" role="status"></p>
+  </section>
+
+  <!-- End-of-round screen -->
+  <section id="screen-end" class="screen" hidden>
+    <p class="kicker">Time's up!</p>
+    <h1>Round over</h1>
+    <div class="results">
+      <div class="result-big"><span class="result-label">Final score</span><span id="end-score" class="result-value">0</span></div>
+      <div class="result-grid">
+        <div class="result-cell"><span class="result-label">Words played</span><span id="end-words" class="result-value">0</span></div>
+        <div class="result-cell"><span class="result-label">Best word</span><span id="end-best" class="result-value">—</span></div>
+        <div class="result-cell"><span class="result-label">Best streak</span><span id="end-streak" class="result-value">0</span></div>
+        <div class="result-cell"><span class="result-label">Level reached</span><span id="end-level" class="result-value">1</span></div>
+      </div>
+    </div>
+    <h2>Your chain</h2>
+    <div id="end-chain" class="chain small"></div>
+    <div class="end-buttons">
+      <button id="again-btn" class="big-btn" type="button">Play again</button>
+      <button id="menu-btn" class="btn" type="button">Change theme</button>
+    </div>
+  </section>
+
+</main>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
